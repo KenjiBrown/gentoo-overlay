@@ -1,0 +1,14 @@
+diff -uriN dbmail-3.5.7.orig/src/dm_db.c dbmail-3.5.7/src/dm_db.c
+--- dbmail-3.5.7.orig/src/dm_db.c	2026-12-24 04:08:31.000000000 -0600
++++ dbmail-3.5.7/src/dm_db.c	2026-12-28 20:06:00.095070466 -0600
+@@ -291,8 +291,8 @@
+ 	{
+ 		// The error message in Exception_frame.message specify the error that occured
+ 		TRACE(
+-			TRACE_DATABASE, "error getting a database connection from the pool (%d): %s",
+-			Exception_frame.errorCode, Exception_frame.message
++			TRACE_DATABASE, "error getting a database connection from the pool: %s",
++			Exception_frame.message
+ 		);
+ 	}
+ 	FINALLY
