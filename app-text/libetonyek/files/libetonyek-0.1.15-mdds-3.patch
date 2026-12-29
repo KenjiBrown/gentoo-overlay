@@ -1,0 +1,42 @@
+diff -uriN libetonyek-0.1.15.orig/configure.ac libetonyek-0.1.15/configure.ac
+--- libetonyek-0.1.15.orig/configure.ac	2026-11-23 15:15:39.000000000 -0600
++++ libetonyek-0.1.15/configure.ac	2026-12-29 17:35:59.157857773 -0600
+@@ -24,8 +24,8 @@
+ # Configure options
+ # =================
+ AC_ARG_WITH([mdds],
+-            AS_HELP_STRING([--with-mdds=2.1|2.0|1.5|1.4|1.2|1.0|0.x], [Specify which version of mdds to use (2.1 is the default)]),
+-            [], [with_mdds="2.1"])
++            AS_HELP_STRING([--with-mdds=3.0], [Specify which version of mdds to use (3.0 is the default)]),
++            [], [with_mdds="3.0"])
+ 
+ # ===========================
+ # Find required base packages
+@@ -126,26 +126,7 @@
+ # =========
+ # Find mdds
+ # =========
+-AS_IF([test "$with_mdds" != "0.x"],
+-    [PKG_CHECK_MODULES([MDDS], [mdds-][$with_mdds])],
+-    [
+-        PKG_CHECK_MODULES([MDDS], [mdds])
+-        AC_MSG_CHECKING([checking if mdds::flat_segment_tree can store values of any type])
+-        old_CPPFLAGS="$CPPFLAGS"
+-        CPPFLAGS="$MDDS_CFLAGS $CPPFLAGS"
+-        AC_COMPILE_IFELSE([AC_LANG_SOURCE([
+-            #include <mdds/flat_segment_tree.hpp>
+-            struct Value {};
+-            mdds::flat_segment_tree<int, Value> tree(0, 4, Value());
+-        ])], [
+-            AC_MSG_RESULT([yes])
+-        ], [
+-            AC_MSG_RESULT([no])
+-            AC_MSG_ERROR([please install mdds >= 0.12.1])
+-        ])
+-        CPPFLAGS="$old_CPPFLAGS"
+-    ]
+-)
++PKG_CHECK_MODULES([MDDS], [mdds-][$with_mdds])
+ 
+ # =================================
+ # Libtool/Version Makefile settings
